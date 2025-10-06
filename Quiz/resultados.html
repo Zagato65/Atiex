@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Seu Resultado de Aptidão</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  </head>
+  <body>
+    <div class="container result-container">
+      <h1>O Teste de Aptidão determinou:</h1>
+      <h2 id="result-course"></h2>
+      <p class="course-subtitle">Curso correspondente:</p>
+      <h3 id="result-final-course"></h3>
+      <p id="result-description"></p>
+      <hr />
+      <h3>Estatísticas da População</h3>
+      <p>Veja os resultados de aptidão de outros iniciandos:</p>
+      <div class="chart-container">
+        <canvas id="resultsChart"></canvas>
+      </div>
+      <a href="index.html" class="start-button">Refazer Simulação</a>
+    </div>
+    <script src="chart.js"></script>
+  </body>
+</html>
