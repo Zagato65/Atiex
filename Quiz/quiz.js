@@ -1,35 +1,36 @@
 document.addEventListener('DOMContentLoaded', () => {
+    // Novas perguntas focadas nos temas de tecnologia
     const questions = [
         {
-            question: "O sistema de distribuição de alimentos da cidade falha. Qual sua primeira ação?",
+            question: "Um drone de vigilância essencial para a segurança do setor para de funcionar. Qual sua primeira iniciativa?",
             answers: [
-                { text: "Analisar os dados de logística para identificar o ponto exato da falha.", value: "ads" },
-                { text: "Ir até os armazéns e criar rotas de entrega alternativas com o que estiver disponível.", value: "mecatronica" },
-                { text: "Organizar a comunidade para racionar e compartilhar os recursos de forma justa.", value: "outros" }
+                { text: "Acessar o terminal, analisar os logs de erro e tentar uma correção via software.", value: "ads" },
+                { text: "Abrir o drone, verificar as conexões físicas, o motor e os sensores.", value: "mecatronica" },
+                { text: "Reunir a equipe de patrulha para cobrir a área manualmente enquanto o problema é resolvido.", value: "outros" }
             ]
         },
         {
-            question: "Na sua paisagem do medo, você se depara com um problema sem solução aparente. Como você reage?",
+            question: "Você precisa desenvolver uma solução para otimizar a distribuição de recursos. Em que você foca?",
             answers: [
-                { text: "Acredito que toda situação tem uma lógica. Procuro por uma variável que não considerei.", value: "ads" },
-                { text: "Ação é a melhor solução. Tento forçar uma saída ou construir uma ferramenta para escapar.", value: "mecatronica" },
-                { text: "Encaro o medo. O problema não está na situação, mas na minha reação a ela.", value: "outros" }
+                { text: "Em um algoritmo preditivo que analise o consumo e antecipe a demanda.", value: "ads" },
+                { text: "Em um sistema de esteiras e braços robóticos para automatizar a logística no armazém.", value: "mecatronica" },
+                { text: "Em treinar as equipes de logística e criar um sistema de comunicação mais claro entre elas.", value: "outros" }
             ]
         },
         {
-            question: "Você deve escolher uma ferramenta para contribuir com a sociedade. Qual você escolhe?",
+            question: "Qual projeto te daria mais satisfação ao ser concluído?",
             answers: [
-                { text: "Um terminal de dados com acesso a toda a informação do sistema.", value: "ads" },
-                { text: "Uma oficina completa para construir e consertar qualquer tipo de equipamento.", value: "mecatronica" },
-                { text: "Um espaço de diálogo para mediar conflitos e promover a cooperação.", value: "outros" }
+                { text: "Um painel de controle (dashboard) que exibe dados em tempo real sobre toda a cidade.", value: "ads" },
+                { text: "Uma prótese biônica de alta performance para ajudar um sentinela ferido.", value: "mecatronica" },
+                { text: "Um novo sistema de votação justo e transparente para o conselho da comunidade.", value: "outros" }
             ]
         },
         {
-            question: "O que é mais perigoso para uma sociedade?",
+            question: "Um sistema autônomo está se comportando de forma inesperada. Qual a causa mais provável, na sua opinião?",
             answers: [
-                { text: "A ignorância, pois decisões baseadas em desinformação levam ao caos.", value: "ads" },
-                { text: "A inércia, pois a falta de ação diante de uma ameaça física leva à ruína.", value: "mecatronica" },
-                { text: "O egoísmo, pois a falta de cooperação e empatia destrói a confiança mútua.", value: "outros" }
+                { text: "Uma falha lógica ou um bug no código que processa suas decisões.", value: "ads" },
+                { text: "Um sensor defeituoso ou uma falha mecânica que está enviando dados incorretos.", value: "mecatronica" },
+                { text: "O sistema recebeu um comando mal interpretado de um operador humano.", value: "outros" }
             ]
         }
     ];
@@ -38,7 +39,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const scores = {
         ads: 0,
         mecatronica: 0,
-        outros: 0
+        outros: 0,
     };
 
     const questionTitle = document.getElementById('question-title');
@@ -48,7 +49,6 @@ document.addEventListener('DOMContentLoaded', () => {
         const currentQuestion = questions[currentQuestionIndex];
         questionTitle.textContent = currentQuestion.question;
         answersContainer.innerHTML = '';
-
         currentQuestion.answers.forEach(answer => {
             const button = document.createElement('button');
             button.className = 'answer-btn';
@@ -61,7 +61,6 @@ document.addEventListener('DOMContentLoaded', () => {
     function selectAnswer(value) {
         scores[value]++;
         currentQuestionIndex++;
-
         if (currentQuestionIndex < questions.length) {
             showQuestion();
         } else {
@@ -70,15 +69,22 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function calculateResult() {
-        let maxScore = -1;
-        let resultCourse = '';
-
+        let maxScore = 0;
         for (const course in scores) {
             if (scores[course] > maxScore) {
                 maxScore = scores[course];
-                resultCourse = course;
             }
         }
+
+        const topCourses = [];
+        for (const course in scores) {
+            if (scores[course] === maxScore) {
+                topCourses.push(course);
+            }
+        }
+
+        // Se houver mais de um curso com a pontuação máxima, o resultado é "indefinido"
+        const resultCourse = topCourses.length > 1 ? 'indefinido' : topCourses[0];
         
         localStorage.setItem('selectedCourse', resultCourse);
         window.location.href = 'resultados.html';
